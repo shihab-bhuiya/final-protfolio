@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+@theme {
+  --color-error: #ffb4ab;
+  --color-surface-container-highest: #353535;
+  --color-surface-container-high: #2a2a2a;
+  --color-tertiary-container: #c3c1c1;
+  --color-secondary-container: #454747;
+  --color-inverse-primary: #7e5700;
+  --color-primary-fixed-dim: #ffba35;
+  --color-secondary: #c6c6c7;
+  --color-surface-container-lowest: #0e0e0e;
+  --color-inverse-surface: #e5e2e1;
+  --color-error-container: #93000a;
+  --color-inverse-on-surface: #313030;
+  --color-primary-container: #ffb400;
+  --color-on-tertiary-fixed: #1b1c1c;
+  --color-on-surface: #e5e2e1;
+  --color-on-secondary-fixed-variant: #454747;
+  --color-on-tertiary-container: #504f4f;
+  --color-on-tertiary-fixed-variant: #474746;
+  --color-on-secondary-fixed: #1a1c1c;
+  --color-on-background: #e5e2e1;
+  --color-surface-tint: #ffba35;
+  --color-secondary-fixed-dim: #c6c6c7;
+  --color-surface-variant: #353535;
+  --color-on-primary: #422c00;
+  --color-outline-variant: #514532;
+  --color-on-error: #690005;
+  --color-surface-bright: #393939;
+  --color-on-error-container: #ffdad6;
+  --color-on-secondary: #2f3131;
+  --color-on-secondary-container: #b4b5b5;
+  --color-outline: #9e8e78;
+  --color-surface-container: #20201f;
+  --color-primary: #ffd89c;
+  --color-tertiary-fixed: #e4e2e1;
+  --color-surface: #131313;
+  --color-primary-fixed: #ffdeac;
+  --color-on-surface-variant: #d6c4ac;
+  --color-tertiary-fixed-dim: #c8c6c5;
+  --color-surface-container-low: #1c1b1b;
+  --color-surface-dim: #131313;
+  --color-background: #131313;
+  --color-on-primary-container: #6b4900;
+  --color-tertiary: #e0dddd;
+  --color-on-primary-fixed-variant: #5f4100;
+  --color-on-tertiary: #303030;
+  --color-on-primary-fixed: #281900;
+  --color-secondary-fixed: #e2e2e2;
+
+  --radius-default: 0.25rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
+  --radius-full: 9999px;
+
+  --font-headline-lg: "Plus Jakarta Sans";
+  --font-body-md: "Inter";
+  --font-label-md: "Inter";
+  --font-headline-xl: "Plus Jakarta Sans";
+  --font-headline-md: "Plus Jakarta Sans";
+  --font-body-lg: "Inter";
+
+  /* Font sizes mapping */
+  --text-headline-lg: 48px;
+  --text-body-md: 16px;
+  --text-label-md: 14px;
+  --text-headline-xl: 72px;
+  --text-headline-md: 32px;
+  --text-body-lg: 18px;
+}
+
+@layer utilities {
+  .vertical-text {
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+  }
+  .glow-yellow {
+    box-shadow: 0 0 20px rgba(255, 180, 0, 0.3);
+  }
+  .text-glow {
+    text-shadow: 0 0 10px rgba(255, 180, 0, 0.5);
+  }
+}
+
+:root {
+  --background: #131313;
+  --foreground: #e5e2e1;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-body-md), sans-serif;
+  overflow-x: hidden;
+}
+
+::-webkit-scrollbar {
+  display: none;
+}
