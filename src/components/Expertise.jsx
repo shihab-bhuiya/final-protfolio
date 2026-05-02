@@ -2,6 +2,7 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { motion } from "framer-motion";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -9,68 +10,158 @@ export default function Expertise() {
   const containerRef = useRef(null);
 
   useEffect(() => {
-    const cards = containerRef.current.querySelectorAll(".expertise-card");
-    
-    gsap.from(cards, {
-      y: 50,
-      opacity: 0,
-      stagger: 0.15,
-      duration: 0.8,
-      ease: "power3.out",
-      scrollTrigger: {
-        trigger: containerRef.current,
-        start: "top 80%",
-      }
-    });
+    const ctx = gsap.context(() => {
+      const cards = containerRef.current.querySelectorAll(".skill-card");
+      
+      gsap.from(cards, {
+        y: 50,
+        opacity: 0,
+        stagger: 0.15,
+        duration: 0.8,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: containerRef.current,
+          start: "top 80%",
+        }
+      });
+    }, containerRef);
+
+    return () => ctx.revert();
   }, []);
 
+  const skills = {
+    frontend: [
+      { name: "React", level: 85 },
+      { name: "Next.js", level: 80 },
+      { name: "JavaScript", level: 90 },
+      { name: "TypeScript", level: 75 },
+      { name: "HTML/CSS", level: 95 },
+      { name: "Tailwind CSS", level: 85 }
+    ],
+    backend: [
+      { name: "Node.js", level: 75 },
+      { name: "Express.js", level: 70 },
+      { name: "MongoDB", level: 80 },
+      { name: "PostgreSQL", level: 65 },
+      { name: "REST APIs", level: 85 },
+      { name: "GraphQL", level: 60 }
+    ],
+    programming: [
+      { name: "C++", level: 90 },
+      { name: "C", level: 85 },
+      { name: "Python", level: 70 },
+      { name: "Java", level: 65 },
+      { name: "Data Structures", level: 88 },
+      { name: "Algorithms", level: 85 }
+    ]
+  };
+
   return (
-    <section id="expertise" ref={containerRef} className="max-w-[1200px] mx-auto px-8 py-20 md:py-24">
-      <div className="grid grid-cols-1 md:grid-cols-4 md:grid-rows-2 gap-6 h-auto md:h-[600px]">
-        {/* Large Focus Card - Learning Journey */}
-        <div className="expertise-card md:col-span-2 md:row-span-2 bg-surface-container-high rounded-xl p-10 border border-white/5 flex flex-col justify-between group overflow-hidden relative">
-          <div className="z-10">
-            <span className="text-[#ffb400] font-label-md uppercase mb-4 block">How I'm Growing</span>
-            <h2 className="font-headline-lg text-headline-lg text-white mb-6 leading-tight">My Journey into Engineering</h2>
-            <p className="text-on-surface-variant max-w-sm font-body-md mb-6">
-              I'm a student preparing for my HSC in 2026. When I'm not studying for exams, you'll find me deep in C++ logic or tweaking a React component. I love the challenge of turning complex problems into simple, working code.
-            </p>
-            <div className="space-y-4">
-              <div className="flex items-center gap-3">
-                <span className="material-symbols-outlined text-[#ffb400]">school</span>
-                <span className="text-sm">HSC Examinee 2026</span>
-              </div>
-              <div className="flex items-center gap-3">
-                <span className="material-symbols-outlined text-[#ffb400]">military_tech</span>
-                <span className="text-sm">Phitron (DSA) & Programming Hero (Web)</span>
-              </div>
+    <section id="skills" ref={containerRef} className="py-20 md:py-24">
+      <div className="max-w-[1200px] mx-auto px-8">
+        <motion.div 
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
+          className="text-center mb-16"
+        >
+          <h2 className="font-headline-lg text-headline-lg text-white mb-4">Skills & Expertise</h2>
+          <p className="text-on-surface-variant font-body-md max-w-2xl mx-auto">
+            A comprehensive overview of my technical skills across different domains
+          </p>
+          <div className="w-24 h-1 bg-[#ffb400] mx-auto mt-4"></div>
+        </motion.div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          {/* Frontend */}
+          <motion.div 
+            className="skill-card bg-surface-container-high rounded-2xl p-8 border border-white/5"
+            whileHover={{ y: -5 }}
+            transition={{ duration: 0.3 }}
+          >
+            <div className="flex items-center gap-3 mb-6">
+              <span className="material-symbols-outlined text-[#ffb400] text-3xl">web</span>
+              <h3 className="font-headline-md text-xl text-white">Frontend</h3>
             </div>
-          </div>
-          <div className="absolute -right-20 -bottom-20 w-80 h-80 bg-[#ffb400]/5 rounded-full blur-3xl group-hover:bg-[#ffb400]/10 transition-colors"></div>
-        </div>
+            <div className="space-y-4">
+              {skills.frontend.map((skill, index) => (
+                <div key={index} className="space-y-2">
+                  <div className="flex justify-between text-sm">
+                    <span className="text-on-surface-variant">{skill.name}</span>
+                    <span className="text-[#ffb400] font-medium">{skill.level}%</span>
+                  </div>
+                  <div className="w-full bg-surface-container-low rounded-full h-2">
+                    <motion.div 
+                      className="bg-[#ffb400] h-2 rounded-full"
+                      initial={{ width: 0 }}
+                      whileInView={{ width: `${skill.level}%` }}
+                      transition={{ duration: 1, delay: index * 0.1 }}
+                    ></motion.div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </motion.div>
 
-        {/* Programming Languages */}
-        <div className="expertise-card md:col-span-2 bg-surface-container-high rounded-xl p-8 border border-white/5 flex items-center justify-between group">
-          <div>
-            <span className="text-[#ffb400] text-xs font-bold uppercase tracking-widest mb-2 block">Languages</span>
-            <h3 className="font-headline-md text-2xl text-white mb-2">C / C++ / JavaScript</h3>
-            <p className="text-neutral-500 font-label-md">I started with C to understand the fundamentals, and now I'm exploring C++ for DSA and JavaScript for the web.</p>
-          </div>
-          <span className="material-symbols-outlined text-[#ffb400] text-5xl opacity-30 group-hover:opacity-100 transition-opacity">terminal</span>
-        </div>
+          {/* Backend */}
+          <motion.div 
+            className="skill-card bg-surface-container-high rounded-2xl p-8 border border-white/5"
+            whileHover={{ y: -5 }}
+            transition={{ duration: 0.3 }}
+          >
+            <div className="flex items-center gap-3 mb-6">
+              <span className="material-symbols-outlined text-[#ffb400] text-3xl">dns</span>
+              <h3 className="font-headline-md text-xl text-white">Backend</h3>
+            </div>
+            <div className="space-y-4">
+              {skills.backend.map((skill, index) => (
+                <div key={index} className="space-y-2">
+                  <div className="flex justify-between text-sm">
+                    <span className="text-on-surface-variant">{skill.name}</span>
+                    <span className="text-[#ffb400] font-medium">{skill.level}%</span>
+                  </div>
+                  <div className="w-full bg-surface-container-low rounded-full h-2">
+                    <motion.div 
+                      className="bg-[#ffb400] h-2 rounded-full"
+                      initial={{ width: 0 }}
+                      whileInView={{ width: `${skill.level}%` }}
+                      transition={{ duration: 1, delay: index * 0.1 }}
+                    ></motion.div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </motion.div>
 
-        {/* Core Concepts */}
-        <div className="expertise-card md:col-span-1 bg-surface-container-high rounded-xl p-8 border border-white/5 group flex flex-col justify-center items-center text-center">
-          <span className="material-symbols-outlined text-[#ffb400] text-4xl mb-4">psychology</span>
-          <p className="text-white font-label-md uppercase font-bold mb-1">DSA & Logic</p>
-          <p className="text-xs text-neutral-500">Problem Solving Enthusiast</p>
-        </div>
-
-        {/* Web Stack */}
-        <div className="expertise-card md:col-span-1 bg-surface-container-high rounded-xl p-8 border border-white/5 group flex flex-col justify-center items-center text-center overflow-hidden relative">
-          <span className="material-symbols-outlined text-[#ffb400] text-4xl mb-4">language</span>
-          <p className="text-white font-label-md uppercase font-bold mb-1">Modern Web</p>
-          <p className="text-xs text-neutral-500">React & Next.js</p>
+          {/* Programming */}
+          <motion.div 
+            className="skill-card bg-surface-container-high rounded-2xl p-8 border border-white/5"
+            whileHover={{ y: -5 }}
+            transition={{ duration: 0.3 }}
+          >
+            <div className="flex items-center gap-3 mb-6">
+              <span className="material-symbols-outlined text-[#ffb400] text-3xl">terminal</span>
+              <h3 className="font-headline-md text-xl text-white">Programming</h3>
+            </div>
+            <div className="space-y-4">
+              {skills.programming.map((skill, index) => (
+                <div key={index} className="space-y-2">
+                  <div className="flex justify-between text-sm">
+                    <span className="text-on-surface-variant">{skill.name}</span>
+                    <span className="text-[#ffb400] font-medium">{skill.level}%</span>
+                  </div>
+                  <div className="w-full bg-surface-container-low rounded-full h-2">
+                    <motion.div 
+                      className="bg-[#ffb400] h-2 rounded-full"
+                      initial={{ width: 0 }}
+                      whileInView={{ width: `${skill.level}%` }}
+                      transition={{ duration: 1, delay: index * 0.1 }}
+                    ></motion.div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </motion.div>
         </div>
       </div>
     </section>

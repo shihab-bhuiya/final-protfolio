@@ -66,7 +66,7 @@ export default function Hero() {
         <span className="vertical-text text-[120px] font-black tracking-tighter uppercase font-headline-xl">SHIHAB BHUIYA</span>
       </div>
       <div ref={rightTextRef} className="absolute right-0 top-1/2 -translate-y-1/2 hidden xl:block pointer-events-none opacity-5">
-        <span className="vertical-text text-[120px] font-black tracking-tighter uppercase font-headline-xl">ASPIRING ENGINEER</span>
+        <span className="vertical-text text-[120px] font-black tracking-tighter uppercase font-headline-xl">FULL STACK DEVELOPER</span>
       </div>
 
       <div className="relative w-full max-w-[1200px] px-8 pt-12 flex flex-col items-center">
@@ -87,7 +87,7 @@ export default function Hero() {
         <div className="text-center mb-4 z-10">
           <h1 ref={headlineRef} className="font-headline-xl text-[60px] md:text-[80px] leading-[0.95] text-white overflow-hidden">
             <span className="block">I'm <span className="text-[#ffb400]">{splitText("Shihab Bhuiya")}</span>,</span>
-            <span className="block">{splitText("Aspiring Software Engineer")}</span>
+            <span className="block">{splitText("Full Stack Developer")}</span>
           </h1>
         </div>
 
